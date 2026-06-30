@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warm Brew Café - ร้านกาแฟโทนอุ่นสไตล์พาสเทล</title>
+    
+    <!-- นำเข้า Tailwind CSS เพื่อช่วยดีไซน์ Layout และความสวยงาม -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- นำเข้า Google Fonts: Font 'Prompt' สำหรับภาษาไทย และ 'Playfair Display' สำหรับพาดหัวสไตล์หรูหรา -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Prompt:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- นำเข้า Font Awesome สำหรับไอคอนน่ารักๆ ตกแต่งร้านกาแฟ -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- ตั้งค่าธีมสีน้ำตาลพาสเทลใน Tailwind (Custom Theme Configurations) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pastel: {
+                            50: '#FDFBF7',   /* สีครีมสว่างสุด สำหรับพื้นหลังหลัก (Warm Cream) */
+                            100: '#F5EBE0',  /* สีครีมอุ่น สำหรับการเน้นการ์ดหรือแผ่นพื้น */
+                            200: '#E6CCB2',  /* สีชานมพาสเทล สำหรับขอบและปุ่มรอง */
+                            300: '#DDB892',  /* สีน้ำตาลอ่อน สำหรับตกแต่ง */
+                            400: '#B08968',  /* สีลาเต้ สำหรับหัวข้อรอง */
+                            500: '#9C6644',  /* สีคาราเมลเข้ม สำหรับข้อความสำคัญ */
+                            600: '#7F5539',  /* สีโกโก้ สำหรับข้อความหลัก */
+                            700: '#5C3F2B',  /* สีเอสเปรสโซ่เข้ม สำหรับปุ่มหลักและตัวอักษรเน้น */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* CSS เพิ่มเติมสำหรับการตกแต่งเอฟเฟกต์ */
+        .glass-nav {
+            background-color: rgba(253, 251, 247, 0.85);
+            backdrop-filter: blur(12px);
+        }
+        /* กำหนดลักษณะ Animation การหมุนเบาๆ ของเมล็ดกาแฟตกแต่ง */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .floating-element {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-pastel-50 text-pastel-600 font-sans overflow-x-hidden">
+
+    <!-- 1. HEADER & NAVIGATION BAR (แถบเมนูด้านบนแบบโปร่งแสง) -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-pastel-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <!-- โลโก้ร้านกาแฟ -->
+            <a href="#" class="flex items-center space-x-2 text-pastel-700 font-bold text-2xl tracking-wide font-serif hover:text-pastel-500 transition duration-300">
+                <i class="fa-solid fa-mug-hot text-pastel-400 text-3xl"></i>
+                <span>Warm<span class="font-sans font-light text-pastel-400">Brew</span></span>
+            </a>
+
+            <!-- เมนูสำหรับหน้าจอขนาดใหญ่ (Desktop menu) -->
+            <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#hero" class="text-pastel-600 hover:text-pastel-700 transition relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-pastel-400 hover:after:w-full after:transition-all after:duration-300">หน้าแรก</a>
+                <a href="#about" class="text-pastel-600 hover:text-pastel-700 transition relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-pastel-400 hover:after:w-full after:transition-all after:duration-300">เกี่ยวกับเรา</a>
+                <a href="#menu" class="text-pastel-600 hover:text-pastel-700 transition relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-pastel-400 hover:after:w-full after:transition-all after:duration-300">เมนูแนะนำ</a>
+                <a href="#gallery" class="text-pastel-600 hover:text-pastel-700 transition relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-pastel-400 hover:after:w-full after:transition-all after:duration-300">บรรยากาศร้าน</a>
+            </nav>
+
+            <!-- ปุ่มขวาบน: "จองโต๊ะ / สั่งกาแฟ" -->
+            <div class="hidden md:flex items-center space-x-4">
+                <button onclick="scrollToSection('menu')" class="bg-pastel-700 text-white px-5 py-2 rounded-full font-medium shadow-md hover:bg-pastel-600 hover:shadow-lg transform hover:-translate-y-0.5 active:translate-y-0 transition duration-300">
+                    สั่งกาแฟเลย <i class="fa-solid fa-arrow-right ml-1 text-xs"></i>
+                </button>
+            </div>
+
+            <!-- ปุ่มเปิดเมนูบนมือถือ (Mobile Menu Button) -->
+            <button id="mobile-menu-btn" class="md:hidden text-pastel-700 p-2 focus:outline-none focus:ring-2 focus:ring-pastel-200 rounded-lg">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- เมนูลื่นไหลสำหรับหน้าจอมือถือ (Mobile Menu Drawer) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-pastel-50 border-b border-pastel-100 px-6 py-4 space-y-4 animate-fade-in">
+            <a href="#hero" onclick="toggleMobileMenu()" class="block text-pastel-600 hover:text-pastel-700 py-1 border-b border-pastel-100 font-medium">หน้าแรก</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block text-pastel-600 hover:text-pastel-700 py-1 border-b border-pastel-100 font-medium">เกี่ยวกับเรา</a>
+            <a href="#menu" onclick="toggleMobileMenu()" class="block text-pastel-600 hover:text-pastel-700 py-1 border-b border-pastel-100 font-medium">เมนูแนะนำ</a>
+            <a href="#gallery" onclick="toggleMobileMenu()" class="block text-pastel-600 hover:text-pastel-700 py-1 border-b border-pastel-100 font-medium">บรรยากาศร้าน</a>
+            <button onclick="toggleMobileMenu(); scrollToSection('menu')" class="w-full bg-pastel-700 text-white py-2.5 rounded-full font-medium shadow-md">
+                สั่งกาแฟเลย
+            </button>
+        </div>
+    </header>
+
+    <!-- 2. HERO SECTION (พื้นที่ต้อนรับด้านหน้าสุด) -->
+    <section id="hero" class="pt-32 pb-20 md:py-40 bg-gradient-to-b from-pastel-100 via-pastel-50 to-pastel-50 relative overflow-hidden">
+        <!-- เมล็ดกาแฟลอยตกแต่ง (Floating Decorative Elements) -->
+        <div class="absolute top-24 left-10 text-pastel-200 text-4xl floating-element opacity-70 hidden lg:block"><i class="fa-solid fa-seedling"></i></div>
+        <div class="absolute bottom-20 left-1/3 text-pastel-200 text-5xl floating-element opacity-60 hidden lg:block" style="animation-delay: 1.5s;"><i class="fa-solid fa-coffee-bean">🫘</i></div>
+        <div class="absolute top-40 right-10 text-pastel-300 text-4xl floating-element opacity-50 hidden lg:block" style="animation-delay: 2.5s;"><i class="fa-solid fa-mug-hot"></i></div>
+
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <!-- ข้อความทักทาย (Hero Text Left Side) -->
+            <div class="space-y-6 text-center md:text-left">
+                <div class="inline-flex items-center space-x-2 bg-white px-4 py-1.5 rounded-full border border-pastel-200 shadow-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-600 animate-pulse"></span>
+                    <span class="text-xs font-semibold text-pastel-500 uppercase tracking-wider">ยินดีต้อนรับสู่ Warm Brew Café</span>
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-semibold text-pastel-700 leading-tight">
+                    เติมเต็มความอบอุ่น<br>
+                    ด้วย <span class="text-pastel-500 underline decoration-pastel-300 underline-offset-8">กาแฟพรีเมียม</span> แก้วโปรด
+                </h1>
+                
+                <p class="text-base sm:text-lg text-pastel-500 max-w-lg mx-auto md:mx-0 font-light leading-relaxed">
+                    เพราะเราเชื่อว่าเช้าที่ดีเริ่มต้นด้วยกาแฟที่ใช่ ค้นพบรสชาติที่กลมกล่อมจากเมล็ดออร์แกนิกที่คัดสรรด้วยหัวใจในบรรยากาศสไตล์พาสเทลแสนโฮมมี่
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center md:justify-start items-center space-y-3 sm:space-y-0 sm:space-x-4 pt-4">
+                    <button onclick="scrollToSection('menu')" class="w-full sm:w-auto bg-pastel-700 text-white px-8 py-3.5 rounded-full font-medium shadow-lg hover:bg-pastel-600 hover:shadow-xl transform hover:-translate-y-0.5 active:translate-y-0 transition duration-300">
+                        สำรวจเมนูเด็ด
+                    </button>
+                    <button onclick="scrollToSection('about')" class="w-full sm:w-auto bg-white border border-pastel-200 text-pastel-600 px-8 py-3.5 rounded-full font-medium shadow-sm hover:bg-pastel-100 hover:text-pastel-700 transition duration-300">
+                        ทำความรู้จักเรา
+                    </button>
+                </div>
+            </div>
+
+            <!-- ภาพกาแฟโดดเด่นฝั่งขวา (Hero Coffee Image Right Side) -->
+            <div class="relative flex justify-center">
+                <!-- วงกลมพื้นหลังเพื่อความน่ารักพาสเทล -->
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-72 h-72 sm:w-96 sm:h-96 bg-pastel-100 rounded-full filter blur-3xl opacity-70 -z-10 animate-pulse"></div>
+                
+                <!-- ตัวกรอบภาพกาแฟที่มีมิติ -->
+                <div class="relative max-w-sm sm:max-w-md bg-white p-4 rounded-3xl shadow-2xl transform rotate-2 hover:rotate-0 transition duration-500">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=800" 
+                         alt="ศิลปะการเทฟองนมลาเต้อาร์ตแสนสวย" 
+                         class="rounded-2xl object-cover w-[350px] h-[350px] sm:w-[400px] sm:h-[400px] shadow-inner"
+                         onerror="this.src='https://placehold.co/400x400/e6ccb2/7f5539?text=Warm+Brew+Latte'">
+                    
+                    <!-- การ์ดลอยดึงดูดสายตาบอกความใส่ใจ -->
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-lg border border-pastel-100 flex items-center space-x-3 max-w-[200px]">
+                        <div class="bg-amber-100 text-amber-800 p-2.5 rounded-xl flex items-center justify-center">
+                            <i class="fa-solid fa-heart text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-pastel-400 font-medium">Crafted with</p>
+                            <p class="text-sm font-bold text-pastel-700">100% Love</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ABOUT SECTION (เรื่องราวและ "ภาพร้าน") -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- ฝั่งซ้าย: "ภาพร้านกาแฟ" สุดสวยงามสไตล์มินิมอลพาสเทล -->
+                <div class="lg:col-span-5 relative flex justify-center">
+                    <div class="relative w-full max-w-md">
+                        <!-- กรอบซ้อนหลังเพื่อความมีเลเยอร์ -->
+                        <div class="absolute -top-4 -left-4 w-full h-full border-2 border-dashed border-pastel-300 rounded-3xl -z-10"></div>
+                        
+                        <!-- ภาพร้านหลัก -->
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=800" 
+                             alt="บรรยากาศภายในร้านกาแฟพาสเทลอันแสนอบอุ่น" 
+                             class="rounded-3xl object-cover w-full h-[380px] shadow-xl"
+                             onerror="this.src='https://placehold.co/500x380/f5ebe0/5c3f2b?text=Cozy+Shop+Interior'">
+                        
+                        <!-- ป้ายชั่วโมงเปิดปิดแขวนเก๋ๆ -->
+                        <div class="absolute -bottom-4 right-6 bg-pastel-700 text-white py-2 px-6 rounded-full shadow-lg text-sm flex items-center space-x-2">
+                            <i class="fa-regular fa-clock"></i>
+                            <span>เปิดให้บริการทุกวัน: 07:00 - 18:00 น.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ฝั่งขวา: คำอธิบายร้านและจุดเด่น -->
+                <div class="lg:col-span-7 space-y-6">
+                    <p class="text-pastel-400 font-bold uppercase tracking-widest text-sm">Our Cozy Story</p>
+                    <h2 class="text-3xl sm:text-4xl font-serif font-semibold text-pastel-700 leading-tight">
+                        มุมพักผ่อนแสนสงบใจ <br>และกลิ่นหอมกรุ่นที่ไม่มีวันจาง
+                    </h2>
+                    <p class="text-pastel-500 leading-relaxed font-light">
+                        เราก่อตั้ง <strong>Warm Brew Café</strong> ขึ้นมาด้วยความตั้งใจที่จะสร้างสถานที่ที่ทุกคนสามารถหลีกหนีความวุ่นวาย มานั่งพักผ่อน คุยงาน หรืออ่านหนังสือเล่มโปรดในบรรยากาศโทนน้ำตาลอุ่นพาสเทลที่ให้ความรู้สึกสบายตา ผ่อนคลายหัวใจอย่างแท้จริง
+                    </p>
+
+                    <!-- คุณลักษณะเด่น 3 ประการ -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4">
+                        <div class="bg-pastel-50 p-4 rounded-2xl border border-pastel-100">
+                            <i class="fa-solid fa-seedling text-2xl text-pastel-400 mb-2"></i>
+                            <h3 class="font-semibold text-pastel-700 mb-1 text-sm">เมล็ดออร์แกนิก</h3>
+                            <p class="text-xs text-pastel-500">คัดสรรจากเกษตรกรท้องถิ่นเพื่อรสชาติที่บริสุทธิ์ที่สุด</p>
+                        </div>
+                        <div class="bg-pastel-50 p-4 rounded-2xl border border-pastel-100">
+                            <i class="fa-solid fa-leaf text-2xl text-pastel-400 mb-2"></i>
+                            <h3 class="font-semibold text-pastel-700 mb-1 text-sm">ใส่ใจโลก</h3>
+                            <p class="text-xs text-pastel-500">ใช้บรรจุภัณฑ์ย่อยสลายได้ เป็นมิตรต่อสิ่งแวดล้อม</p>
+                        </div>
+                        <div class="bg-pastel-50 p-4 rounded-2xl border border-pastel-100">
+                            <i class="fa-solid fa-wifi text-2xl text-pastel-400 mb-2"></i>
+                            <h3 class="font-semibold text-pastel-700 mb-1 text-sm">ที่ทำงานแสนสบาย</h3>
+                            <p class="text-xs text-pastel-500">มีปลั๊กไฟครบครันและ Wi-Fi ความเร็วสูงสำหรับคุณ</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SIGNATURE MENUS SECTION (3 เมนูยอดฮิตที่ห้ามพลาด) -->
+    <section id="menu" class="py-20 bg-pastel-50">
+        <div class="max-w-7xl mx-auto px-6">
+            
+            <!-- หัวข้อเมนู -->
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <span class="text-pastel-400 font-bold uppercase tracking-widest text-xs bg-pastel-100 px-3 py-1 rounded-full">Recommended</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-semibold text-pastel-700">3 เมนูยอดนิยมประจำฤดูกาล</h2>
+                <div class="w-16 h-[3px] bg-pastel-300 mx-auto"></div>
+                <p class="text-sm text-pastel-500 font-light">ลิ้มลองสูตรลับที่บาริสต้าของเราตั้งใจปรุงขึ้นมาเป็นพิเศษ เพื่อมอบประสบการณ์อันแสนละมุนในทุกสัมผัส</p>
+            </div>
+
+            <!-- รายการ 3 เมนู (3 Menu Cards Grid) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- เมนูที่ 1: ลาเต้ร้อน (Warm Latte) -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transform hover:-translate-y-2 transition duration-300 border border-pastel-100 flex flex-col h-full">
+                    <div class="relative overflow-hidden group">
+                        <!-- ป้ายบอกสถานะยอดนิยม -->
+                        <span class="absolute top-4 left-4 bg-yellow-400 text-amber-900 text-[10px] uppercase font-extrabold tracking-wider px-2.5 py-1 rounded-full z-10 shadow-sm">Hot Pick 🔥</span>
+                        <!-- ภาพเมนูลาเต้ -->
+                        <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=500" 
+                             alt="ลาเต้ร้อนรสสัมผัสนุ่มนวล" 
+                             class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500"
+                             onerror="this.src='https://placehold.co/500x300/e6ccb2/7f5539?text=Warm+Latte'">
+                        <!-- ราคาทางด้านล่างขวาของภาพ -->
+                        <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm px-3.5 py-1.5 rounded-full shadow-md text-pastel-700 font-bold text-sm">
+                            ฿75
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow justify-between">
+                        <div class="space-y-2">
+                            <h3 class="text-xl font-bold text-pastel-700 flex justify-between items-center">
+                                <span>ลาเต้ร้อนสูตรละมุน</span>
+                                <span class="text-xs text-amber-500"><i class="fa-solid fa-star"></i> 4.9 (120+)</span>
+                            </h3>
+                            <p class="text-xs text-pastel-400 font-medium">Hot Coffee • Organic Espresso • Creamy Milk</p>
+                            <p class="text-sm text-pastel-500 font-light leading-relaxed">
+                                เอสเปรสโซ่ช็อตรสชาติเข้มข้น ผสมผสานอย่างลงตัวกับนมสดแท้ที่ผ่านการสตีมจนเนียนนุ่ม ราดฟองนมศิลปะลาเต้อาร์ตอย่างบรรจง ทานคู่กับคุกกี้ชิ้นโปรดฟินสุดๆ
+                            </p>
+                        </div>
+                        <div class="pt-6">
+                            <button onclick="triggerOrder('ลาเต้ร้อนสูตรละมุน', 75, 'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=500')" 
+                                    class="w-full bg-pastel-100 hover:bg-pastel-700 hover:text-white text-pastel-700 py-3 px-4 rounded-xl font-medium transition duration-300 flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-shopping-bag text-sm"></i>
+                                <span>สั่งเครื่องดื่มแก้วนี้</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- เมนูที่ 2: เดอร์ตี้ คอฟฟี่ (Signature Dirty) -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transform hover:-translate-y-2 transition duration-300 border border-pastel-100 flex flex-col h-full">
+                    <div class="relative overflow-hidden group">
+                        <span class="absolute top-4 left-4 bg-amber-800 text-white text-[10px] uppercase font-extrabold tracking-wider px-2.5 py-1 rounded-full z-10 shadow-sm">Signature 🌟</span>
+                        <!-- ภาพเมนูเดอร์ตี้ -->
+                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=500" 
+                             alt="เดอร์ตี้คอฟฟี่แยกชั้นสวยงาม" 
+                             class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500"
+                             onerror="this.src='https://placehold.co/500x300/e6ccb2/7f5539?text=Dirty+Coffee'">
+                        <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm px-3.5 py-1.5 rounded-full shadow-md text-pastel-700 font-bold text-sm">
+                            ฿85
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow justify-between">
+                        <div class="space-y-2">
+                            <h3 class="text-xl font-bold text-pastel-700 flex justify-between items-center">
+                                <span>ซิกเนเจอร์ เดอร์ตี้</span>
+                                <span class="text-xs text-amber-500"><i class="fa-solid fa-star"></i> 5.0 (200+)</span>
+                            </h3>
+                            <p class="text-xs text-pastel-400 font-medium">Layered Coffee • Extra Chilled Milk • Ristretto</p>
+                            <p class="text-sm text-pastel-500 font-light leading-relaxed">
+                                สัมผัสความแตกต่างอย่างเป็นเอกลักษณ์ด้วย นมสดสูตรลับแช่เย็นจัดจนเป็นเนื้อครีมข้น ราดทับด้วยช็อตกาแฟริสเตรตโต้ที่ร้อนเข้มข้น ดื่มด่ำรสชาติแบบแยกชั้นโดยไม่ต้องคน!
+                            </p>
+                        </div>
+                        <div class="pt-6">
+                            <button onclick="triggerOrder('ซิกเนเจอร์ เดอร์ตี้', 85, 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=500')" 
+                                    class="w-full bg-pastel-100 hover:bg-pastel-700 hover:text-white text-pastel-700 py-3 px-4 rounded-xl font-medium transition duration-300 flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-shopping-bag text-sm"></i>
+                                <span>สั่งเครื่องดื่มแก้วนี้</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- เมนูที่ 3: คาราเมล มัคคิอาโต (Iced Caramel Macchiato) -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transform hover:-translate-y-2 transition duration-300 border border-pastel-100 flex flex-col h-full">
+                    <div class="relative overflow-hidden group">
+                        <span class="absolute top-4 left-4 bg-rose-400 text-white text-[10px] uppercase font-extrabold tracking-wider px-2.5 py-1 rounded-full z-10 shadow-sm">Sweet Heaven 🍯</span>
+                        <!-- ภาพเมนูคาราเมลมัคคิอาโต -->
+                        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&q=80&w=500" 
+                             alt="คาราเมลมัคคิอาโตรสหวานกลมกล่อม" 
+                             class="w-full h-64 object-cover transform group-hover:scale-105 transition duration-500"
+                             onerror="this.src='https://placehold.co/500x300/e6ccb2/7f5539?text=Caramel+Macchiato'">
+                        <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm px-3.5 py-1.5 rounded-full shadow-md text-pastel-700 font-bold text-sm">
+                            ฿90
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow justify-between">
+                        <div class="space-y-2">
+                            <h3 class="text-xl font-bold text-pastel-700 flex justify-between items-center">
+                                <span>คาราเมล มัคคิอาโต</span>
+                                <span class="text-xs text-amber-500"><i class="fa-solid fa-star"></i> 4.8 (95+)</span>
+                            </h3>
+                            <p class="text-xs text-pastel-400 font-medium">Sweet Coffee • Vanilla Milk • Rich Caramel</p>
+                            <p class="text-sm text-pastel-500 font-light leading-relaxed">
+                                เมนูโปรดสำหรับคนรักความหอมหวาน นมสดกลิ่นวานิลลาแท้ ราดด้วยช็อตกาแฟเข้มข้น และปิดท้ายด้วยการราดซอสคาราเมลหอมหวานโฮมเมดรอบแก้วสไตล์ต้นตำรับ
+                            </p>
+                        </div>
+                        <div class="pt-6">
+                            <button onclick="triggerOrder('คาราเมล มัคคิอาโต', 90, 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&q=80&w=500')" 
+                                    class="w-full bg-pastel-100 hover:bg-pastel-700 hover:text-white text-pastel-700 py-3 px-4 rounded-xl font-medium transition duration-300 flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-shopping-bag text-sm"></i>
+                                <span>สั่งเครื่องดื่มแก้วนี้</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. INTERACTIVE GALLERY & AMBIENCE (ภาพบรรยากาศเพิ่มเติมและการถ่ายภาพร้าน) -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- หัวข้อแกลเลอรี -->
+            <div class="text-center max-w-xl mx-auto mb-12 space-y-2">
+                <span class="text-pastel-400 font-semibold text-sm">Moments in Warm Brew</span>
+                <h2 class="text-3xl font-serif font-semibold text-pastel-700">มุมถ่ายรูปสุดพาสเทลและเมล็ดกาแฟของเรา</h2>
+                <div class="w-12 h-[2px] bg-pastel-300 mx-auto mt-2"></div>
+            </div>
+
+            <!-- ตารางสไตล์ Masonry/Grid ยืดหยุ่นเพื่อแสดงภาพสวยงาม -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+                <!-- รูป 1: เมล็ดกาแฟดิบ -->
+                <div class="group relative overflow-hidden rounded-2xl aspect-square shadow-sm cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=80&w=500" 
+                         alt="ภาพเมล็ดกาแฟคั่วออร์แกนิก" 
+                         class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center text-white p-4">
+                        <p class="font-medium text-center text-sm">คัดสรรเฉพาะเมล็ดเกรดพรีเมียมคั่วสดใหม่ทุกสัปดาห์</p>
+                    </div>
+                </div>
+
+                <!-- รูป 2: ขนมเค้กทานเล่นเข้าคู่ -->
+                <div class="group relative overflow-hidden rounded-2xl aspect-square shadow-sm cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1511018556340-d16986a1c194?auto=format&fit=crop&q=80&w=500" 
+                         alt="เบเกอรี่แสนอร่อยสไตล์โฮมเมด" 
+                         class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center text-white p-4">
+                        <p class="font-medium text-center text-sm">เบเกอรี่อบสดใหม่จากเตาทุกเช้า</p>
+                    </div>
+                </div>
+
+                <!-- รูป 3: มุมบาร์กาแฟชิลๆ -->
+                <div class="group relative overflow-hidden rounded-2xl aspect-square shadow-sm cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&q=80&w=500" 
+                         alt="เคาน์เตอร์กาแฟและแสงสลัวแสนสบาย" 
+                         class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center text-white p-4">
+                        <p class="font-medium text-center text-sm">มุมทำงานและผ่อนคลายในร้านที่แสนสงบใจ</p>
+                    </div>
+                </div>
+
+                <!-- รูป 4: แก้วกาแฟพกพา -->
+                <div class="group relative overflow-hidden rounded-2xl aspect-square shadow-sm cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&q=80&w=500" 
+                         alt="แก้วกาแฟพกพาเป็นมิตรกับสิ่งแวดล้อม" 
+                         class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center text-white p-4">
+                        <p class="font-medium text-center text-sm">แก้วกาแฟแบบรักษ์โลกที่พร้อมเดินทางไปกับคุณ</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. ORDER INTERACTIVE MODAL & SIMULATOR (ป๊อปอัพและระบบจำลองการสั่งซื้อเครื่องดื่ม) -->
+    <!-- ตัวฟอร์มสั่งซื้อแบบโมดอล (Modal) แสนสวยงาม -->
+    <div id="order-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center hidden p-4 opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-3xl overflow-hidden max-w-md w-full shadow-2xl transform scale-95 transition-transform duration-300 border border-pastel-200">
+            <!-- ภาพหัวข้อในการสั่งซื้้อ -->
+            <div class="relative h-48 bg-pastel-100">
+                <img id="modal-menu-img" src="" alt="ภาพเมนูกาแฟที่สั่ง" class="w-full h-full object-cover">
+                <button onclick="closeModal()" class="absolute top-4 right-4 bg-white/90 text-pastel-700 w-8 h-8 rounded-full flex items-center justify-center shadow-md hover:bg-white transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <!-- ฟอร์มรายละเอียด -->
+            <div class="p-6 space-y-4">
+                <div>
+                    <h3 id="modal-menu-title" class="text-xl font-bold text-pastel-700">ชื่อเมนูเครื่องดื่ม</h3>
+                    <p id="modal-menu-price" class="text-lg font-semibold text-pastel-500">฿00.00</p>
+                </div>
+
+                <!-- การเลือกตัวเลือกเสริม (Customization Options) -->
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-pastel-400 mb-1.5">ระดับความหวาน (Sweetness Level)</label>
+                        <div class="grid grid-cols-4 gap-2">
+                            <button onclick="selectSweetness(this)" class="sweet-btn border border-pastel-200 bg-pastel-50 py-1.5 rounded-lg text-xs font-medium text-pastel-600 hover:bg-pastel-100">หวานปกติ</button>
+                            <button onclick="selectSweetness(this)" class="sweet-btn border-2 border-pastel-500 bg-pastel-100 py-1.5 rounded-lg text-xs font-semibold text-pastel-700">หวานน้อย</button>
+                            <button onclick="selectSweetness(this)" class="sweet-btn border border-pastel-200 bg-pastel-50 py-1.5 rounded-lg text-xs font-medium text-pastel-600 hover:bg-pastel-100">ไม่หวานเลย</button>
+                            <button onclick="selectSweetness(this)" class="sweet-btn border border-pastel-200 bg-pastel-50 py-1.5 rounded-lg text-xs font-medium text-pastel-600 hover:bg-pastel-100">หวานพิเศษ</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-pastel-400 mb-1.5">ท็อปปิ้งเพิ่มเติม (Add-ons)</label>
+                        <div class="flex flex-wrap gap-2">
+                            <label class="flex items-center space-x-2 bg-pastel-50 border border-pastel-100 px-3 py-1.5 rounded-lg text-xs cursor-pointer select-none">
+                                <input type="checkbox" class="rounded border-pastel-300 text-pastel-600 focus:ring-pastel-200" onchange="updateAddonPrice(this, 15)">
+                                <span>วิปครีม (+฿15)</span>
+                            </label>
+                            <label class="flex items-center space-x-2 bg-pastel-50 border border-pastel-100 px-3 py-1.5 rounded-lg text-xs cursor-pointer select-none">
+                                <input type="checkbox" class="rounded border-pastel-300 text-pastel-600 focus:ring-pastel-200" onchange="updateAddonPrice(this, 20)">
+                                <span>เพิ่มช็อตกาแฟ (+฿20)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- บันทึกเพิ่มเติมพิเศษถึงบาริสต้า -->
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-pastel-400 mb-1">โน้ตเพิ่มเติมถึงบาริสต้า</label>
+                    <textarea placeholder="เช่น เปลี่ยนเป็นนมโอ๊ต, ขอฟองนมหนาพิเศษ..." class="w-full text-xs p-2.5 rounded-xl border border-pastel-200 bg-pastel-50 focus:outline-none focus:ring-2 focus:ring-pastel-300 text-pastel-700" rows="2"></textarea>
+                </div>
+
+                <!-- ปุ่มส่งคำสั่งซื้อ -->
+                <div class="pt-2 flex justify-between items-center space-x-4">
+                    <div class="text-left">
+                        <p class="text-[10px] text-pastel-400 font-bold uppercase tracking-wider">ยอดรวมสุทธิ</p>
+                        <p id="modal-total-price" class="text-2xl font-black text-pastel-700">฿85</p>
+                    </div>
+                    <button onclick="submitOrder()" class="flex-grow bg-pastel-700 hover:bg-pastel-600 text-white py-3.5 px-6 rounded-2xl font-bold shadow-lg transition duration-300 flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>ยืนยันคำสั่งซื้อ</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST ALERT ความพาสเทลสุดหรูหรา (ใช้บอกผลความสำเร็จแทนการใช้ alert() แบบดั้งเดิม) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-12 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 p-4 rounded-2xl shadow-xl flex items-center space-x-3.5 max-w-sm">
+            <div class="bg-emerald-500 text-white w-9 h-9 rounded-xl flex items-center justify-center text-lg shadow-sm">
+                <i class="fa-solid fa-mug-hot animate-bounce"></i>
+            </div>
+            <div>
+                <p class="text-sm font-bold">ส่งออร์เดอร์สำเร็จแล้ว!</p>
+                <p class="text-xs text-emerald-600">บาริสต้ากำลังรังสรรค์แก้วโปรดเพื่อคุณ...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. FOOTER SECTION (ท้ายหน้าเว็บพร้อมข้อมูลติดต่อและการเปิดทำการ) -->
+    <footer class="bg-pastel-700 text-pastel-100 pt-16 pb-8 border-t border-pastel-600">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            
+            <!-- ข้อมูลติดต่อหลักของร้าน -->
+            <div class="md:col-span-2 space-y-4">
+                <a href="#" class="flex items-center space-x-2 text-white font-bold text-2xl font-serif">
+                    <i class="fa-solid fa-mug-hot text-pastel-200 text-3xl"></i>
+                    <span>Warm<span class="font-sans font-light text-pastel-200">Brew</span></span>
+                </a>
+                <p class="text-pastel-200 font-light text-sm max-w-sm leading-relaxed">
+                    ร้านกาแฟเล็กๆ แสนอบอุ่นในหัวใจเมืองสไตล์พาสเทลอุ่นสบาย พร้อมบาริสต้าผู้ชื่นชอบกลิ่นกาแฟ ยินดีเสิร์ฟความพิเศษให้กับทุกท่านในทุกวัน
+                </p>
+                <!-- ช่องทางการติดต่อ -->
+                <div class="space-y-2 pt-2 text-sm text-pastel-200">
+                    <p><i class="fa-solid fa-location-dot w-6 text-pastel-300"></i> 123/4 ถนนพาสเทลแสนหวาน เขตคาเฟ่ กรุงเทพฯ 10110</p>
+                    <p><i class="fa-solid fa-phone w-6 text-pastel-300"></i> 02-345-6789, 089-765-4321</p>
+                    <p><i class="fa-solid fa-envelope w-6 text-pastel-300"></i> contact@warmbrewcafe.com</p>
+                </div>
+            </div>
+
+            <!-- เมนูลัดย้อนหลัง -->
+            <div class="space-y-4">
+                <h4 class="text-white font-semibold text-base tracking-wider border-b border-pastel-600 pb-2">สำรวจรวดเร็ว</h4>
+                <ul class="space-y-2.5 text-sm text-pastel-200">
+                    <li><a href="#hero" class="hover:text-white transition"><i class="fa-solid fa-chevron-right text-[10px] mr-1"></i> หน้าแรก</a></li>
+                    <li><a href="#about" class="hover:text-white transition"><i class="fa-solid fa-chevron-right text-[10px] mr-1"></i> เกี่ยวกับร้านเรา</a></li>
+                    <li><a href="#menu" class="hover:text-white transition"><i class="fa-solid fa-chevron-right text-[10px] mr-1"></i> เมนูยอดฮิต</a></li>
+                    <li><a href="#gallery" class="hover:text-white transition"><i class="fa-solid fa-chevron-right text-[10px] mr-1"></i> ภาพบรรยากาศ</a></li>
+                </ul>
+            </div>
+
+            <!-- โซเชียลมีเดียและการเปิดทำการ -->
+            <div class="space-y-4">
+                <h4 class="text-white font-semibold text-base tracking-wider border-b border-pastel-600 pb-2">ติดตามเรา</h4>
+                <p class="text-sm text-pastel-200 font-light">แชร์ภาพแก้วโปรดของคุณและติดแฮชแท็ก <strong>#WarmBrewCozy</strong> เพื่อรับส่วนลดพิเศษ!</p>
+                <div class="flex space-x-3 pt-2">
+                    <a href="#" class="w-10 h-10 rounded-full bg-pastel-600 hover:bg-pastel-500 text-white flex items-center justify-center shadow-md transition hover:-translate-y-1"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-pastel-600 hover:bg-pastel-500 text-white flex items-center justify-center shadow-md transition hover:-translate-y-1"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-pastel-600 hover:bg-pastel-500 text-white flex items-center justify-center shadow-md transition hover:-translate-y-1"><i class="fa-brands fa-line-messenger">💬</i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ลิขสิทธิ์และประโยคเท่ๆ ด้านล่างสุด -->
+        <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-pastel-600 text-center text-xs text-pastel-300">
+            <p>© 2026 Warm Brew Café. All Rights Reserved. Crafted with passion for cozy lovers.</p>
+        </div>
+    </footer>
+
+    <!-- 8. JAVASCRIPT (สคริปต์ควบคุมการทำงาน ป้อนข้อมูล และ Interactive) -->
+    <script>
+        // โหลดข้อมูลตัวแปรสถานะพื้นฐานสำหรับการจำลองคำสั่งซื้อ
+        let basePrice = 0;       // ราคาตั้งต้นของเมนูที่ถูกกดเลือก
+        let addonPriceTotal = 0; // ราคาท็อปปิ้งเสริมที่สะสมเพิ่มขึ้น
+
+        // 1. ระบบควบคุม Navigation Bar บนโทรศัพท์มือถือ (Mobile Menu Button)
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // 2. ระบบ Scroll เพื่อความนิ่มนวลในการขยับหน้าเว็บ (Smooth Scroll Helper)
+        function scrollToSection(id) {
+            const targetElement = document.getElementById(id);
+            if (targetElement) {
+                const headerOffset = 80; // เผื่อความสูงแถบเมนู
+                const elementPosition = targetElement.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // 3. ระบบแสดง/ซ่อน Order Modal (เมื่อผู้ใช้งานเลือกสั่งเมนู)
+        const orderModal = document.getElementById('order-modal');
+        const modalMenuImg = document.getElementById('modal-menu-img');
+        const modalMenuTitle = document.getElementById('modal-menu-title');
+        const modalMenuPrice = document.getElementById('modal-menu-price');
+        const modalTotalPrice = document.getElementById('modal-total-price');
+
+        // ฟังก์ชันเมื่อเริ่มสั่งซื้อเครื่องดื่มชิ้นใดชิ้นหนึ่ง
+        function triggerOrder(title, price, imgUrl) {
+            basePrice = price;
+            addonPriceTotal = 0;
+            
+            // ใส่ข้อมูลลงใน Modal ป๊อปอัพ
+            modalMenuTitle.innerText = title;
+            modalMenuPrice.innerText = `ราคาเริ่มต้น: ฿${price}`;
+            modalMenuImg.src = imgUrl;
+            
+            // รีเซ็ตการเช็คกล่องท็อปปิ้งใน Modal ทุกอันให้ว่าง
+            const checkboxes = orderModal.querySelectorAll("input[type='checkbox']");
+            checkboxes.forEach(chk => chk.checked = false);
+
+            // คำนวณราคารวมปัจจุบันใหม่
+            updateTotalPrice();
+
+            // เปิดแสดง Modal แบบลื่นไหล
+            orderModal.classList.remove('hidden');
+            setTimeout(() => {
+                orderModal.classList.add('opacity-100');
+                orderModal.querySelector('div').classList.remove('scale-95');
+                orderModal.querySelector('div').classList.add('scale-100');
+            }, 50);
+        }
+
+        // ฟังก์ชันปิดการแสดงผล Modal
+        function closeModal() {
+            orderModal.classList.remove('opacity-100');
+            orderModal.querySelector('div').classList.add('scale-95');
+            orderModal.querySelector('div').classList.remove('scale-100');
+            setTimeout(() => {
+                orderModal.classList.add('hidden');
+            }, 300);
+        }
+
+        // 4. การจัดการคลิกเลือกปุ่มระดับความหวานในฟอร์มสั่งซื้อ
+        function selectSweetness(element) {
+            // ลบขอบหนาออกจากกลุ่มปุ่มความหวานทั้งหมด เพื่อความลื่นไหลพาสเทล
+            const buttons = document.querySelectorAll('.sweet-btn');
+            buttons.forEach(btn => {
+                btn.className = "sweet-btn border border-pastel-200 bg-pastel-50 py-1.5 rounded-lg text-xs font-medium text-pastel-600 hover:bg-pastel-100";
+            });
+            // เปลี่ยนลักษณะปุ่มที่กำลังถูกคลิกเลือกเป็นปุ่มหลักโดดเด่น
+            element.className = "sweet-btn border-2 border-pastel-500 bg-pastel-100 py-1.5 rounded-lg text-xs font-semibold text-pastel-700";
+        }
+
+        // 5. อัปเดตราคาท็อปปิ้งและส่วนเพิ่มเติมแบบ Real-time
+        function updateAddonPrice(checkbox, price) {
+            if (checkbox.checked) {
+                addonPriceTotal += price;
+            } else {
+                addonPriceTotal -= price;
+            }
+            updateTotalPrice();
+        }
+
+        // คำนวณและแสดงผลราคารวมสะสม
+        function updateTotalPrice() {
+            const total = basePrice + addonPriceTotal;
+            modalTotalPrice.innerText = `฿${total}`;
+        }
+
+        // 6. ส่งออร์เดอร์จำลองความพึงพอใจด้วยการเปิด Toast สวยๆ ไม่พึ่ง alert() บอร์ดเบา
+        function submitOrder() {
+            closeModal();
+            showSuccessToast();
+        }
+
+        // แสดงกล่องแจ้งเตือนความสำเร็จ (Toast) ด้านล่างขวาเก๋ๆ เป็นเวลา 4 วินาที
+        function showSuccessToast() {
+            const toast = document.getElementById('toast');
+            toast.className = "fixed bottom-6 right-6 z-50 transform translate-y-0 opacity-100 transition-all duration-300";
+            
+            setTimeout(() => {
+                toast.className = "fixed bottom-6 right-6 z-50 transform translate-y-12 opacity-0 pointer-events-none transition-all duration-300";
+            }, 4000);
+        }
+
+        // ปิด Modal เมื่อคลิกพื้นที่ว่างรอบนอกของกล่อง Modal (Click Outside Event)
+        window.onclick = function(event) {
+            if (event.target == orderModal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
